@@ -156,6 +156,12 @@ small {color:var(--muted)}
 
 footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
+
+.photo {cursor:zoom-in}
+.photo-viewer {position:fixed;inset:0;z-index:9999;background:#080604ed;display:none;align-items:center;justify-content:center;padding:18px;cursor:zoom-out}
+.photo-viewer.open {display:flex}
+.photo-viewer img {max-width:100%;max-height:calc(100vh - 36px);width:auto;height:auto;object-fit:contain;border:1px solid var(--gold);border-radius:8px;box-shadow:0 8px 35px #000b}
+.photo-viewer .close-photo {position:absolute;top:12px;right:14px;background:#493329;color:#fff4dc;border:1px solid var(--gold);border-radius:50%;width:42px;height:42px;padding:0;font-size:25px;line-height:1}
 @media(max-width:520px) {
 
   .grid {grid-template-columns:1fr}
@@ -402,6 +408,11 @@ footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
 <footer>Meine Wein Sammlung · Deine persönliche Weinsammlung</footer>
 
+<div id="photoViewer" class="photo-viewer" onclick="closePhoto()" role="dialog" aria-modal="true" aria-label="Weinfoto in Originalgröße">
+  <button type="button" class="close-photo" aria-label="Foto schließen" onclick="event.stopPropagation();closePhoto()">×</button>
+  <img id="photoViewerImage" src="" alt="Weinfoto in Originalgröße" onclick="event.stopPropagation()">
+</div>
+
 <script>
 
 const DB_NAME = "MeinWeinTagebuch";
@@ -494,6 +505,23 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({
 
 const stars = n => "🍷".repeat(Number(n)||0);
 
+
+window.showPhoto=id=>{
+  const wine=wines.find(w=>w.id===id);
+  if(!wine || !wine.photo)return;
+  $("photoViewerImage").src=wine.photo;
+  $("photoViewer").classList.add("open");
+  document.body.style.overflow="hidden";
+};
+window.closePhoto=()=>{
+  $("photoViewer").classList.remove("open");
+  $("photoViewerImage").src="";
+  document.body.style.overflow="";
+};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape" && $("photoViewer").classList.contains("open")) closePhoto();
+});
+
 async function refresh() {
 
   wines=await getAll();
@@ -542,7 +570,7 @@ function render() {
 
     <article class="wine">
 
-      ${w.photo?`<img class="photo" src="${w.photo}" alt="Weinfoto">`:
+      ${w.photo?`<img class="photo" src="${w.photo}" alt="Weinfoto" role="button" tabindex="0" title="Zum Vergrößern antippen" onclick="showPhoto(\'${w.id}\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showPhoto(\'${w.id}\')}">`:
 
       `<div class="no-photo">🍷</div>`}
 
