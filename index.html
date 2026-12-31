@@ -518,6 +518,17 @@ window.closePhoto=()=>{
   $("photoViewerImage").src="";
   document.body.style.overflow="";
 };
+document.addEventListener("click",e=>{
+  const img=e.target.closest("img[data-photo-id]");
+  if(img) window.showPhoto(img.dataset.photoId);
+});
+document.addEventListener("keydown",e=>{
+  const img=e.target.closest && e.target.closest("img[data-photo-id]");
+  if(img && (e.key==="Enter" || e.key===" ")){
+    e.preventDefault();
+    window.showPhoto(img.dataset.photoId);
+  }
+});
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape" && $("photoViewer").classList.contains("open")) closePhoto();
 });
@@ -570,7 +581,7 @@ function render() {
 
     <article class="wine">
 
-      ${w.photo?`<img class="photo" src="${w.photo}" alt="Weinfoto" role="button" tabindex="0" title="Zum Vergrößern antippen" onclick="showPhoto(\'${w.id}\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showPhoto(\'${w.id}\')}">`:
+      ${w.photo?`<img class="photo" src="${w.photo}" alt="Weinfoto" data-photo-id="${esc(w.id)}" role="button" tabindex="0" title="Zum Vergrößern antippen">`:
 
       `<div class="no-photo">🍷</div>`}
 
