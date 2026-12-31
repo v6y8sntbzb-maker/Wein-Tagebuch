@@ -27,28 +27,21 @@
 * { box-sizing:border-box }
 
 body {
-
   margin:0; color:var(--cream);
-
-  background-color:#160d19;
-  background-image:
-    linear-gradient(180deg,rgba(24,12,25,.78),rgba(20,12,18,.91)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='420' viewBox='0 0 360 420'%3E%3Cg opacity='.8'%3E%3Cpath d='M172 70 C120 22 75 54 88 93 C119 105 151 94 172 70Z' fill='%233c6744' stroke='%23a78b50' stroke-width='3'/%3E%3Cpath d='M178 70 C215 20 278 38 273 82 C245 104 207 94 178 70Z' fill='%233c6744' stroke='%23a78b50' stroke-width='3'/%3E%3Cpath d='M174 70 Q180 44 185 20' fill='none' stroke='%23b69a60' stroke-width='5'/%3E%3Cg fill='%235b2854' stroke='%23b38a58' stroke-width='2'%3E%3Ccircle cx='155' cy='112' r='25'/%3E%3Ccircle cx='190' cy='112' r='25'/%3E%3Ccircle cx='137' cy='148' r='25'/%3E%3Ccircle cx='172' cy='148' r='25'/%3E%3Ccircle cx='207' cy='148' r='25'/%3E%3Ccircle cx='153' cy='184' r='25'/%3E%3Ccircle cx='188' cy='184' r='25'/%3E%3Ccircle cx='170' cy='220' r='24'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
-    radial-gradient(ellipse at top,#48233f 0%,#160d19 72%);
-  background-size:auto,360px 420px,auto;
+  background-color:#17100d;
+  background-image:linear-gradient(180deg,rgba(19,12,10,.48),rgba(20,12,11,.78) 42%,rgba(16,10,9,.91)),url("https://upload.wikimedia.org/wikipedia/commons/0/03/Vineyard_and_Chateau_-_Napa.jpg");
+  background-position:center center;
+  background-size:cover;
   background-attachment:fixed;
   font-family:Georgia,serif; min-height:100vh;
-
 }
 
 header {
-
-  text-align:center; padding:36px 16px 29px;
-  background:linear-gradient(135deg,rgba(23,10,25,.96),rgba(76,35,63,.91),rgba(25,12,24,.97));
-  border-bottom:1px solid #bd9860;
+  text-align:center; padding:42px 16px 32px;
+  background:linear-gradient(180deg,rgba(19,13,9,.35),rgba(23,14,10,.72));
+  border-bottom:1px solid #d5b36c;
   box-shadow:0 8px 28px #0008;
   position:relative; overflow:hidden;
-
 }
 header:after {
   content:""; position:absolute; bottom:7px; left:calc(50% - 65px);
@@ -56,12 +49,12 @@ header:after {
 }
 header .grapes {font-size:38px;filter:drop-shadow(0 3px 8px #0009)}
 h1 {
-  margin:10px 0 9px; font-family:'Palatino Linotype',Georgia,serif;
-  font-size:clamp(29px,5vw,43px); font-weight:normal;
-  letter-spacing:.075em; line-height:1.15;
-  background:linear-gradient(180deg,#fff0c9 5%,#e0bd79 52%,#a87943 100%);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-  text-shadow:0 5px 16px #0008;
+  margin:10px 0 12px;
+  font-family:'URW Chancery L','Apple Chancery','Brush Script MT','Segoe Script',cursive;
+  font-size:clamp(39px,7vw,61px); font-style:italic; font-weight:600;
+  letter-spacing:.015em; line-height:1.08;
+  color:#e7c36e;
+  text-shadow:0 2px 0 #70471e,0 4px 12px #000,0 0 22px rgba(238,193,99,.34);
 }
 header p {color:#dfc7a6;font-style:italic;letter-spacing:.08em;margin:0;font-size:14px}
 
@@ -71,9 +64,9 @@ h2 {color:var(--gold);font-size:21px}
 
 .panel {
 
-  background:linear-gradient(145deg,var(--panel2),var(--panel));
-
-  border:1px solid var(--line);border-radius:13px;
+  background:linear-gradient(145deg,rgba(54,39,29,.94),rgba(29,20,16,.94));
+  backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+  border:1px solid rgba(213,173,101,.62);border-radius:13px;
 
   padding:17px;margin-bottom:18px;
 
@@ -419,7 +412,7 @@ footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
 </main>
 
-<footer>Meine Wein Sammlung · Deine persönliche Weinsammlung</footer>
+<footer>Meine Wein Sammlung · Deine persönliche Weinsammlung<br><small>Hintergrundfoto: Almonroth, „Vineyard and Chateau – Napa“, CC BY-SA 3.0 · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" style="color:var(--gold)">Lizenz</a></small></footer>
 
 <div id="photoViewer" class="photo-viewer" onclick="closePhoto()" role="dialog" aria-modal="true" aria-label="Weinfoto in Originalgröße">
   <button type="button" class="close-photo" aria-label="Foto schließen" onclick="event.stopPropagation();closePhoto()">×</button>
