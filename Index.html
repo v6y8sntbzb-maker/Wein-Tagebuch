@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#241710">
+
+<title>Mein Wein-Tagebuch</title>
+
+<style>
+
+:root {
+
+  --bg:#211710; --panel:#35251c; --panel2:#443025;
+
+  --gold:#d5ad65; --cream:#f3e5ca; --muted:#bca88f;
+
+  --red:#8e303b; --line:#624735;
+
+}
+
+* { box-sizing:border-box }
+
+body {
+
+  margin:0; color:var(--cream);
+
+  background:radial-gradient(ellipse at top,#493124 0%,#211710 65%);
+
+  font-family:Georgia,serif; min-height:100vh;
+
+}
+
+header {
+
+  text-align:center; padding:32px 16px 25px;
+
+  background:linear-gradient(135deg,#160f0b,#493022,#21140e);
+
+  border-bottom:2px solid var(--gold);
+
+}
+
+header .grapes {font-size:35px}
+
+h1 {color:var(--gold);font-size:29px;margin:8px 0}
+
+header p {color:var(--muted);font-style:italic;margin:0}
+
+main {max-width:950px;margin:auto;padding:18px}
+
+h2 {color:var(--gold);font-size:21px}
+
+.panel {
+
+  background:linear-gradient(145deg,var(--panel2),var(--panel));
+
+  border:1px solid var(--line);border-radius:13px;
+
+  padding:17px;margin-bottom:18px;
+
+  box-shadow:0 5px 16px #0005;
+
+}
+
+label {display:block;color:var(--gold);font-size:14px;margin:12px 0 5px}
+
+input,select,textarea {
+
+  width:100%;padding:11px;border-radius:7px;
+
+  border:1px solid var(--line);background:#201711;
+
+  color:var(--cream);font:16px Georgia,serif;
+
+}
+
+textarea {min-height:90px;resize:vertical}
+
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+
+button {
+
+  background:linear-gradient(#a77a3d,#76502b);
+
+  color:#fff4dc;border:1px solid #d5ad65;
+
+  border-radius:8px;padding:11px 15px;
+
+  font:16px Georgia,serif;cursor:pointer;margin:8px 5px 0 0;
+
+}
+
+button.secondary {background:#493329;border-color:#80634b}
+
+button.danger {background:#702d32;border-color:#a85c5c}
+
+button:active {transform:scale(.98)}
+
+.actions {display:flex;flex-wrap:wrap;gap:5px}
+
+.toolbar {display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+.wine {
+
+  display:grid;grid-template-columns:105px 1fr;gap:14px;
+
+  border-bottom:1px solid var(--line);padding:14px 0;
+
+}
+
+.wine:last-child {border-bottom:0}
+
+.photo {
+
+  width:105px;height:135px;object-fit:cover;
+
+  border-radius:7px;border:1px solid var(--gold);
+
+  background:#211710;
+
+}
+
+.no-photo {
+
+  width:105px;height:135px;border:1px solid var(--line);
+
+  border-radius:7px;display:grid;place-items:center;
+
+  font-size:42px;background:#281b13;
+
+}
+
+.wine h3 {margin:2px 0 7px;color:var(--gold);font-size:19px}
+
+.meta {color:var(--muted);font-size:14px;line-height:1.55}
+
+.rating {color:var(--gold);letter-spacing:2px;font-size:19px}
+
+.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+
+.stat {background:#241811;border:1px solid var(--line);border-radius:9px;padding:12px;text-align:center}
+
+.stat strong {display:block;color:var(--gold);font-size:24px}
+
+.stat span {font-size:12px;color:var(--muted)}
+
+.hidden {display:none!important}
+
+small {color:var(--muted)}
+
+footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
+
+@media(max-width:520px) {
+
+  .grid {grid-template-columns:1fr}
+
+  .wine {grid-template-columns:85px 1fr;gap:10px}
+
+  .photo,.no-photo {width:85px;height:115px}
+
+  .stats {grid-template-columns:1fr 1fr}
+
+  h1 {font-size:25px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="grapes">🍇 🍷 🍇</div>
+
+  <h1>Mein Wein-Tagebuch</h1>
+
+  <p>Besondere Weine. Besondere Momente.</p>
+
+</header>
+
+<main>
+
+<section class="panel">
+
+  <h2>🍷 Meine Weine</h2>
+
+  <div class="stats">
+
+    <div class="stat"><strong id="total">0</strong><span>Weine</span></div>
+
+    <div class="stat"><strong id="average">–</strong><span>Durchschnitt</span></div>
+
+    <div class="stat"><strong id="countries">0</strong><span>Länder</span></div>
+
+  </div>
+
+</section>
+
+<section class="panel" id="formPanel">
+
+  <h2 id="formTitle">＋ Neuen Wein eintragen</h2>
+
+  <form id="wineForm">
+
+    <input type="hidden" id="editId">
+
+    <label>Foto vom Wein oder Etikett</label>
+
+    <input type="file" id="photo" accept="image/*" capture="environment">
+
+    <small>Du kannst ein Foto aufnehmen oder aus deiner Galerie auswählen.</small>
+
+    <label>Name des Weines *</label>
+
+    <input id="name" required placeholder="z. B. Château Margaux">
+
+    <div class="grid">
+
+      <div>
+
+        <label>Weintyp</label>
+
+        <select id="type">
+
+          <option>Rotwein</option><option>Weißwein</option>
+
+          <option>Rosé</option><option>Weißherbst</option>
+
+          <option>Schaumwein</option><option>Champagner</option>
+
+          <option>Perlwein</option><option>Likörwein</option>
+
+          <option>Sonstiger</option>
+
+        </select>
+
+      </div>
+
+      <div>
+
+        <label>Jahrgang</label>
+
+        <input id="vintage" type="number" min="1900" max="2100" placeholder="2022">
+
+      </div>
+
+      <div>
+
+        <label>Herkunftsland</label>
+
+        <input id="country" placeholder="z. B. Frankreich">
+
+      </div>
+
+      <div>
+
+        <label>Weingut / Hersteller</label>
+
+        <input id="producer" placeholder="Name des Weinguts">
+
+      </div>
+
+      <div>
+
+        <label>Kaufpreis (€)</label>
+
+        <input id="price" type="number" min="0" step="0.01" placeholder="12.90">
+
+      </div>
+
+      <div>
+
+        <label>Kaufdatum</label>
+
+        <input id="date" type="date">
+
+      </div>
+
+    </div>
+
+    <label>Wo gekauft?</label>
+
+    <input id="shop" placeholder="Geschäft, Weingut oder Internet">
+
+    <label>Bewertung</label>
+
+    <select id="rating">
+
+      <option value="5">🍷🍷🍷🍷🍷 – Hervorragend</option>
+
+      <option value="4">🍷🍷🍷🍷 – Sehr gut</option>
+
+      <option value="3">🍷🍷🍷 – Gut</option>
+
+      <option value="2">🍷🍷 – Durchschnittlich</option>
+
+      <option value="1">🍷 – Nicht mein Geschmack</option>
+
+    </select>
+
+    <label>Verkostungsnotizen</label>
+
+    <textarea id="notes" placeholder="Geschmack, Aroma, Farbe, Anlass und persönliche Eindrücke ..."></textarea>
+
+    <div class="actions">
+
+      <button type="submit" id="saveButton">Wein speichern</button>
+
+      <button type="button" class="secondary hidden" id="cancelButton">Abbrechen</button>
+
+    </div>
+
+  </form>
+
+</section>
+
+<section class="panel">
+
+  <h2>🔎 Weinsammlung durchsuchen</h2>
+
+  <label>Suche</label>
+
+  <input id="search" placeholder="Name, Land, Weingut ...">
+
+  <div class="toolbar">
+
+    <div>
+
+      <label>Sortieren nach</label>
+
+      <select id="sort">
+
+        <option value="newest">Neueste zuerst</option>
+
+        <option value="oldest">Älteste zuerst</option>
+
+        <option value="name">Name A–Z</option>
+
+        <option value="rating">Beste Bewertung</option>
+
+        <option value="price">Preis aufsteigend</option>
+
+      </select>
+
+    </div>
+
+    <div>
+
+      <label>Weintyp</label>
+
+      <select id="filter">
+
+        <option value="">Alle Weine</option>
+
+        <option>Rotwein</option><option>Weißwein</option>
+
+        <option>Rosé</option><option>Weißherbst</option>
+
+        <option>Schaumwein</option><option>Champagner</option>
+
+        <option>Perlwein</option><option>Likörwein</option>
+
+        <option>Sonstiger</option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <h2>📖 Mein Weinkeller</h2>
+
+  <div id="wineList"><p class="meta">Noch keine Weine eingetragen.</p></div>
+
+</section>
+
+<section class="panel">
+
+  <h2>🌍 Meine Wein-Statistik</h2>
+
+  <div id="countryStats" class="meta">Noch keine Daten vorhanden.</div>
+
+  <h3 style="color:var(--gold)">⭐ Meine besten Weine</h3>
+
+  <div id="topWines" class="meta">Noch keine Bewertungen vorhanden.</div>
+
+</section>
+
+</main>
+
+<footer>Mein Wein-Tagebuch · Deine persönliche Weinsammlung</footer>
+
+<script>
+
+const DB_NAME = "MeinWeinTagebuch";
+
+const STORE = "wines";
+
+let db;
+
+let wines = [];
+
+let currentPhoto = null;
+
+function openDB() {
+
+  return new Promise((resolve,reject) => {
+
+    const req = indexedDB.open(DB_NAME,1);
+
+    req.onupgradeneeded = () => {
+
+      if(!req.result.objectStoreNames.contains(STORE))
+
+        req.result.createObjectStore(STORE,{keyPath:"id"});
+
+    };
+
+    req.onsuccess = () => { db=req.result; resolve(); };
+
+    req.onerror = () => reject(req.error);
+
+  });
+
+}
+
+function store(mode="readonly") {
+
+  return db.transaction(STORE,mode).objectStore(STORE);
+
+}
+
+function getAll() {
+
+  return new Promise((resolve,reject) => {
+
+    const req=store().getAll();
+
+    req.onsuccess=()=>resolve(req.result);
+
+    req.onerror=()=>reject(req.error);
+
+  });
+
+}
+
+function putWine(wine) {
+
+  return new Promise((resolve,reject)=>{
+
+    const req=store("readwrite").put(wine);
+
+    req.onsuccess=()=>resolve();
+
+    req.onerror=()=>reject(req.error);
+
+  });
+
+}
+
+function removeWine(id) {
+
+  return new Promise((resolve,reject)=>{
+
+    const req=store("readwrite").delete(id);
+
+    req.onsuccess=()=>resolve();
+
+    req.onerror=()=>reject(req.error);
+
+  });
+
+}
+
+const $ = id => document.getElementById(id);
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({
+
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+
+}[c]));
+
+const stars = n => "🍷".repeat(Number(n)||0);
+
+async function refresh() {
+
+  wines=await getAll();
+
+  render();
+
+}
+
+function render() {
+
+  $("total").textContent=wines.length;
+
+  const avg=wines.length?wines.reduce((a,w)=>a+Number(w.rating),0)/wines.length:0;
+
+  $("average").textContent=wines.length?avg.toFixed(1)+"/5":"–";
+
+  $("countries").textContent=new Set(wines.map(w=>w.country.trim()).filter(Boolean)).size;
+
+  let list=wines.filter(w=>{
+
+    const q=$("search").value.toLowerCase();
+
+    const text=[w.name,w.country,w.producer,w.type,w.shop,w.vintage].join(" ").toLowerCase();
+
+    return text.includes(q) && (!$("filter").value || w.type===$("filter").value);
+
+  });
+
+  const sort=$("sort").value;
+
+  list.sort((a,b)=>{
+
+    if(sort==="name")return a.name.localeCompare(b.name);
+
+    if(sort==="rating")return b.rating-a.rating;
+
+    if(sort==="price")return (a.price||0)-(b.price||0);
+
+    if(sort==="oldest")return (a.date||"").localeCompare(b.date||"");
+
+    return (b.created||0)-(a.created||0);
+
+  });
+
+  $("wineList").innerHTML=list.length?list.map(w=>`
+
+    <article class="wine">
+
+      ${w.photo?`<img class="photo" src="${w.photo}" alt="Weinfoto">`:
+
+      `<div class="no-photo">🍷</div>`}
+
+      <div>
+
+        <h3>${esc(w.name)}</h3>
+
+        <div class="rating">${stars(w.rating)}</div>
+
+        <div class="meta">
+
+          ${esc(w.type)} ${w.vintage?"· Jahrgang "+esc(w.vintage):""}<br>
+
+          ${w.country?"🌍 "+esc(w.country):""}
+
+          ${w.producer?"<br>🏰 "+esc(w.producer):""}
+
+          ${w.price?"<br>💶 "+Number(w.price).toFixed(2)+" €":""}
+
+          ${w.date?"<br>📅 "+esc(w.date):""}
+
+          ${w.shop?"<br>🛒 "+esc(w.shop):""}
+
+          ${w.notes?"<br><br>📝 "+esc(w.notes).replace(/\n/g,"<br>"):""}
+
+        </div>
+
+        <div class="actions">
+
+          <button class="secondary" onclick="editWine('${w.id}')">Bearbeiten</button>
+
+          <button class="danger" onclick="deleteWine('${w.id}')">Löschen</button>
+
+        </div>
+
+      </div>
+
+    </article>`).join(""):"<p class='meta'>Keine passenden Weine gefunden.</p>";
+
+  const countries={};
+
+  wines.forEach(w=>{if(w.country) countries[w.country]=(countries[w.country]||0)+1;});
+
+  $("countryStats").innerHTML=Object.keys(countries).length?
+
+    Object.entries(countries).sort((a,b)=>b[1]-a[1])
+
+    .map(([c,n])=>`🌍 ${esc(c)}: ${n} Wein(e)`).join("<br>"):
+
+    "Noch keine Herkunftsländer eingetragen.";
+
+  $("topWines").innerHTML=wines.length?
+
+    [...wines].sort((a,b)=>b.rating-a.rating).slice(0,5)
+
+    .map(w=>`${stars(w.rating)} – ${esc(w.name)}`).join("<br>"):
+
+    "Noch keine Bewertungen vorhanden.";
+
+}
+
+$("photo").addEventListener("change",e=>{
+
+  const file=e.target.files[0];
+
+  if(!file){return;}
+
+  if(file.size>12*1024*1024){
+
+    alert("Das Foto ist zu groß. Bitte wähle ein Bild unter 12 MB.");
+
+    e.target.value="";
+
+    return;
+
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=()=>{currentPhoto=reader.result;};
+
+  reader.readAsDataURL(file);
+
+});
+
+$("wineForm").addEventListener("submit",async e=>{
+
+  e.preventDefault();
+
+  const id=$("editId").value || crypto.randomUUID();
+
+  const old=wines.find(w=>w.id===id);
+
+  const wine={
+
+    id,name:$("name").value.trim(),
+
+    type:$("type").value,vintage:$("vintage").value,
+
+    country:$("country").value.trim(),
+
+    producer:$("producer").value.trim(),
+
+    price:$("price").value?Number($("price").value):null,
+
+    date:$("date").value,shop:$("shop").value.trim(),
+
+    rating:Number($("rating").value),
+
+    notes:$("notes").value,
+
+    photo:currentPhoto || old?.photo || null,
+
+    created:old?.created || Date.now()
+
+  };
+
+  try {
+
+    await putWine(wine);
+
+    resetForm();
+
+    await refresh();
+
+    alert("Dein Wein wurde gespeichert.");
+
+  } catch(err) {
+
+    alert("Speichern fehlgeschlagen. Möglicherweise ist der Gerätespeicher voll.");
+
+  }
+
+});
+
+window.editWine=id=>{
+
+  const w=wines.find(x=>x.id===id);
+
+  if(!w)return;
+
+  $("editId").value=w.id;
+
+  ["name","type","vintage","country","producer","price","date","shop","rating","notes"]
+
+    .forEach(k=>$(k).value=w[k]??"");
+
+  currentPhoto=w.photo||null;
+
+  $("formTitle").textContent="✎ Wein bearbeiten";
+
+  $("saveButton").textContent="Änderungen speichern";
+
+  $("cancelButton").classList.remove("hidden");
+
+  $("formPanel").scrollIntoView({behavior:"smooth"});
+
+};
+
+window.deleteWine=async id=>{
+
+  if(!confirm("Möchtest du diesen Wein wirklich löschen?"))return;
+
+  await removeWine(id);
+
+  await refresh();
+
+};
+
+function resetForm(){
+
+  $("wineForm").reset();
+
+  $("editId").value="";
+
+  currentPhoto=null;
+
+  $("formTitle").textContent="＋ Neuen Wein eintragen";
+
+  $("saveButton").textContent="Wein speichern";
+
+  $("cancelButton").classList.add("hidden");
+
+}
+
+$("cancelButton").addEventListener("click",resetForm);
+
+["search","sort","filter"].forEach(id=>{
+
+  $(id).addEventListener(id==="search"?"input":"change",render);
+
+});
+
+(async()=>{
+
+  try {
+
+    await openDB();
+
+    await refresh();
+
+  } catch(e) {
+
+    alert("Der lokale Speicher konnte nicht geöffnet werden. Bitte öffne die App in Safari.");
+
+  }
+
+})();
+
+</script>
+
+</body>
+
+</html>
