@@ -29,18 +29,21 @@
 body {
   margin:0; color:var(--cream);
   background-color:#17100d;
-  background-image:linear-gradient(180deg,rgba(19,12,10,.48),rgba(20,12,11,.78) 42%,rgba(16,10,9,.91)),url("https://upload.wikimedia.org/wikipedia/commons/0/03/Vineyard_and_Chateau_-_Napa.jpg");
-  background-position:center center;
+  background-image:linear-gradient(180deg,rgba(20,13,9,.38),rgba(20,12,9,.72) 42%,rgba(16,10,9,.92)),url("https://upload.wikimedia.org/wikipedia/commons/0/03/Vineyard_and_Chateau_-_Napa.jpg");
+  background-position:center top;
   background-size:cover;
-  background-attachment:fixed;
+  background-repeat:no-repeat;
+  background-attachment:scroll;
   font-family:Georgia,serif; min-height:100vh;
 }
 
 header {
-  text-align:center; padding:42px 16px 32px;
-  background:linear-gradient(180deg,rgba(19,13,9,.35),rgba(23,14,10,.72));
-  border-bottom:1px solid #d5b36c;
-  box-shadow:0 8px 28px #0008;
+  min-height:300px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:48px 16px 42px;
+  background-image:linear-gradient(180deg,rgba(17,11,8,.28),rgba(22,12,8,.30) 48%,rgba(20,11,8,.78)),url("https://upload.wikimedia.org/wikipedia/commons/0/03/Vineyard_and_Chateau_-_Napa.jpg");
+  background-position:center 48%; background-size:cover;
+  border-bottom:2px solid #d5b36c;
+  box-shadow:0 10px 32px #0009;
   position:relative; overflow:hidden;
 }
 header:after {
@@ -49,12 +52,13 @@ header:after {
 }
 header .grapes {font-size:38px;filter:drop-shadow(0 3px 8px #0009)}
 h1 {
-  margin:10px 0 12px;
-  font-family:'URW Chancery L','Apple Chancery','Brush Script MT','Segoe Script',cursive;
-  font-size:clamp(39px,7vw,61px); font-style:italic; font-weight:600;
-  letter-spacing:.015em; line-height:1.08;
-  color:#e7c36e;
-  text-shadow:0 2px 0 #70471e,0 4px 12px #000,0 0 22px rgba(238,193,99,.34);
+  margin:12px 0 16px;
+  font-family:'Snell Roundhand','Apple Chancery','URW Chancery L','Brush Script MT',cursive;
+  font-size:clamp(48px,9vw,76px); font-style:italic; font-weight:700;
+  letter-spacing:0; line-height:1.02;
+  color:#f0cf79;
+  -webkit-text-stroke:.35px #8e6429;
+  text-shadow:0 2px 0 #70471e,0 5px 16px #000,0 0 28px rgba(238,193,99,.55);
 }
 header p {color:#dfc7a6;font-style:italic;letter-spacing:.08em;margin:0;font-size:14px}
 
@@ -64,9 +68,9 @@ h2 {color:var(--gold);font-size:21px}
 
 .panel {
 
-  background:linear-gradient(145deg,rgba(54,39,29,.94),rgba(29,20,16,.94));
-  backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
-  border:1px solid rgba(213,173,101,.62);border-radius:13px;
+  background:linear-gradient(145deg,rgba(67,31,34,.93),rgba(27,17,15,.95));
+  backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
+  border:1px solid rgba(224,190,119,.72);border-radius:15px;
 
   padding:17px;margin-bottom:18px;
 
@@ -178,7 +182,9 @@ footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
   .stats {grid-template-columns:1fr 1fr}
 
-  h1 {font-size:25px}
+  header {min-height:255px;padding:38px 12px 32px}
+  h1 {font-size:clamp(43px,11vw,58px);line-height:1.03}
+  header .grapes {font-size:32px}
 
 }
 
