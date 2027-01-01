@@ -29,7 +29,7 @@
 body {
   margin:0; color:var(--cream);
   background-color:#17100d;
-  background-image:linear-gradient(180deg,rgba(20,13,9,.38),rgba(20,12,9,.72) 42%,rgba(16,10,9,.92)),url("https://upload.wikimedia.org/wikipedia/commons/0/03/Vineyard_and_Chateau_-_Napa.jpg");
+  background-image:linear-gradient(180deg,rgba(20,13,9,.38),rgba(20,12,9,.72) 42%,rgba(16,10,9,.92)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Chianti_vineyards_with_Villa.jpg");
   background-position:center top;
   background-size:cover;
   background-repeat:no-repeat;
@@ -40,7 +40,7 @@ body {
 header {
   min-height:300px; display:flex; flex-direction:column; align-items:center; justify-content:center;
   text-align:center; padding:48px 16px 42px;
-  background-image:linear-gradient(180deg,rgba(17,11,8,.28),rgba(22,12,8,.30) 48%,rgba(20,11,8,.78)),url("https://upload.wikimedia.org/wikipedia/commons/0/03/Vineyard_and_Chateau_-_Napa.jpg");
+  background-image:linear-gradient(180deg,rgba(17,11,8,.28),rgba(22,12,8,.30) 48%,rgba(20,11,8,.78)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Chianti_vineyards_with_Villa.jpg");
   background-position:center 48%; background-size:cover;
   border-bottom:2px solid #d5b36c;
   box-shadow:0 10px 32px #0009;
@@ -50,7 +50,7 @@ header:after {
   content:""; position:absolute; bottom:7px; left:calc(50% - 65px);
   width:130px; height:1px; background:linear-gradient(90deg,transparent,#d9b879,transparent);
 }
-header .grapes {font-size:38px;filter:drop-shadow(0 3px 8px #0009)}
+header .grapes {font-size:0;line-height:1;height:0;filter:none}
 h1 {
   margin:12px 0 16px;
   font-family:'Snell Roundhand','Apple Chancery','URW Chancery L','Brush Script MT',cursive;
@@ -65,11 +65,11 @@ header p {color:#dfc7a6;font-style:italic;letter-spacing:.08em;margin:0;font-siz
 .hero {
   min-height:305px;display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;padding:34px 16px 27px;
-  background-image:linear-gradient(180deg,rgba(18,10,7,.12),rgba(22,12,8,.12) 48%,rgba(20,11,8,.55)),url("https://upload.wikimedia.org/wikipedia/commons/0/03/Vineyard_and_Chateau_-_Napa.jpg");
+  background-image:linear-gradient(180deg,rgba(18,10,7,.12),rgba(22,12,8,.12) 48%,rgba(20,11,8,.55)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Chianti_vineyards_with_Villa.jpg");
   background-position:center 48%;background-size:cover;
   border-bottom:2px solid #d5b36c;box-shadow:0 7px 25px #0009;position:relative;overflow:hidden;
 }
-.hero .grapes {font-size:30px;filter:drop-shadow(0 3px 6px #000)}
+.hero .grapes {font-size:0;line-height:1;height:0;filter:none}
 .hero h1 {
   margin:8px 0 12px;font-family:'Snell Roundhand','Apple Chancery','URW Chancery L','Brush Script MT',cursive;
   font-size:clamp(48px,8vw,78px);font-style:italic;font-weight:700;letter-spacing:0;line-height:.98;
@@ -204,8 +204,13 @@ footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
 .photo-viewer.open {display:flex}
 .photo-viewer img {max-width:100%;max-height:calc(100vh - 36px);width:auto;height:auto;object-fit:contain;border:1px solid var(--gold);border-radius:8px;box-shadow:0 8px 35px #000b}
 .photo-viewer .close-photo {position:absolute;top:12px;right:14px;background:#493329;color:#fff4dc;border:1px solid var(--gold);border-radius:50%;width:42px;height:42px;padding:0;font-size:25px;line-height:1}
+.cellar-panel {background:linear-gradient(180deg,rgba(35,24,17,.74),rgba(22,14,12,.84)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Chianti_vineyards_with_Villa.jpg");background-size:cover;background-position:center;background-attachment:scroll}
+.cellar-panel h2 {margin-top:0}
+.wine {background:linear-gradient(135deg,rgba(30,18,14,.62),rgba(18,12,10,.48));border:1px solid rgba(218,184,111,.35);border-radius:10px;padding:12px;margin:12px 0;box-shadow:0 3px 12px #0006}
+.wine:last-child {border-bottom:1px solid rgba(218,184,111,.35)}
+.wine .photo,.wine .no-photo {border-color:#e1bd70}
 @media(max-width:600px) {
-  .hero {min-height:285px;padding:30px 12px 24px;background-position:center center}
+  .hero {min-height:310px;padding:28px 12px 25px;background-position:center 48%}
   .hero h1 {font-size:clamp(45px,12vw,65px);line-height:.98}
   .mobile-title-break {display:block}
   .main-nav a {min-height:70px;font-size:10px;padding:8px 2px}
@@ -231,7 +236,7 @@ footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
 <body>
 
 <header class="hero">
-  <div class="grapes">🍇</div>
+  <div class="grapes" aria-hidden="true">♧</div>
   <h1>Meine<br class="mobile-title-break"> Wein Sammlung</h1>
   <p>Besondere Weine. Besondere Momente.</p>
 </header>
@@ -243,7 +248,15 @@ footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
 </nav>
 <main>
 
-<section class="panel overview-panel" id="overview"
+<section class="panel cellar-panel" id="cellarPanel">
+
+  <h2>📖 Mein Weinkeller</h2>
+
+  <div id="wineList"><p class="meta">Noch keine Weine eingetragen.</p></div>
+
+</section>
+
+<section class="panel overview-panel" id="overview">
 
   <h2>🍷 Meine Weine</h2>
 
@@ -377,7 +390,7 @@ footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
 </section>
 
-<section class="panel" id="searchPanel"
+<section class="panel" id="searchPanel">
 
   <h2>🔎 Weinsammlung durchsuchen</h2>
 
@@ -433,15 +446,7 @@ footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
 </section>
 
-<section class="panel cellar-panel" id="cellarPanel"
-
-  <h2>📖 Mein Weinkeller</h2>
-
-  <div id="wineList"><p class="meta">Noch keine Weine eingetragen.</p></div>
-
-</section>
-
-<section class="panel" id="statsPanel"
+<section class="panel" id="statsPanel">
 
   <h2>🌍 Meine Wein-Statistik</h2>
 
@@ -455,7 +460,7 @@ footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
 </main>
 
-<footer>Meine Wein Sammlung · Deine persönliche Weinsammlung<br><small>Hintergrundfoto: Almonroth, „Vineyard and Chateau – Napa“, CC BY-SA 3.0 · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" style="color:var(--gold)">Lizenz</a></small></footer>
+<footer>Meine Wein Sammlung · Deine persönliche Weinsammlung<br><small>Hintergrundfoto: Matthew Hutchinson, „Chianti vineyards with Villa“, CC BY 2.0 · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" style="color:var(--gold)">Lizenz</a></small></footer>
 
 <div id="photoViewer" class="photo-viewer" onclick="closePhoto()" role="dialog" aria-modal="true" aria-label="Weinfoto in Originalgröße">
   <button type="button" class="close-photo" aria-label="Foto schließen" onclick="event.stopPropagation();closePhoto()">×</button>
