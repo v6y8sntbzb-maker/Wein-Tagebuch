@@ -62,6 +62,33 @@ h1 {
 }
 header p {color:#dfc7a6;font-style:italic;letter-spacing:.08em;margin:0;font-size:14px}
 
+.hero {
+  min-height:305px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:34px 16px 27px;
+  background-image:linear-gradient(180deg,rgba(18,10,7,.12),rgba(22,12,8,.12) 48%,rgba(20,11,8,.55)),url("https://upload.wikimedia.org/wikipedia/commons/0/03/Vineyard_and_Chateau_-_Napa.jpg");
+  background-position:center 48%;background-size:cover;
+  border-bottom:2px solid #d5b36c;box-shadow:0 7px 25px #0009;position:relative;overflow:hidden;
+}
+.hero .grapes {font-size:30px;filter:drop-shadow(0 3px 6px #000)}
+.hero h1 {
+  margin:8px 0 12px;font-family:'Snell Roundhand','Apple Chancery','URW Chancery L','Brush Script MT',cursive;
+  font-size:clamp(48px,8vw,78px);font-style:italic;font-weight:700;letter-spacing:0;line-height:.98;
+  color:#f1d17d;text-shadow:0 2px 0 #74491f,0 5px 15px #000,0 0 24px #f4d28a88;
+}
+.hero p {color:#fff0d1;font-size:15px;font-style:italic;letter-spacing:.07em;text-shadow:0 2px 6px #000}
+.mobile-title-break {display:none}
+.main-nav {
+  position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);
+  max-width:1000px;margin:-1px auto 0;background:linear-gradient(180deg,#650d24,#390817);
+  border:1px solid #b98a4b;border-top:0;border-radius:0 0 13px 13px;box-shadow:0 6px 18px #0008;overflow:hidden;
+}
+.main-nav a {
+  min-height:76px;padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:#f4d99b;text-decoration:none;text-align:center;font-size:clamp(11px,1.8vw,15px);border-right:1px solid #a66a42;
+}
+.main-nav a:last-child {border-right:0}
+.main-nav a span {font-family:Arial,sans-serif;font-size:27px;line-height:1;font-weight:bold}
+.main-nav a:active {background:#7c1c34}
 main {max-width:950px;margin:auto;padding:18px}
 
 h2 {color:var(--gold);font-size:21px}
@@ -117,12 +144,17 @@ button:active {transform:scale(.98)}
 .toolbar {display:grid;grid-template-columns:1fr 1fr;gap:9px}
 
 .wine {
-
-  display:grid;grid-template-columns:140px 1fr;gap:16px;
-
-  border-bottom:1px solid var(--line);padding:14px 0;
-
+  display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;
+  border-bottom:1px solid var(--line);padding:14px 0;align-items:start;
 }
+.wine .photo,.wine .no-photo {width:200px;height:230px;object-fit:cover;border:3px solid #d7b36d;border-radius:2px;box-shadow:0 3px 9px #0008}
+.wine>div:last-child {position:relative;min-height:230px;padding:4px 145px 4px 0}
+.wine h3 {font-size:24px;color:#fff0d0}
+.wine .rating {font-size:25px;letter-spacing:3px}
+.wine .actions {position:absolute;right:0;top:44px;width:132px;display:flex;flex-direction:column;gap:5px}
+.wine .actions button {width:100%;margin:0;padding:10px 8px;border-radius:22px;border:1px solid #e3c47f;background:linear-gradient(180deg,#351c17,#1c100d);color:#f5dfad;box-shadow:0 2px 6px #0008;font-size:14px}
+.wine .actions button.danger {background:linear-gradient(180deg,#4b1720,#240b11)}
+.wine .meta {color:#f0dfc3;font-size:15px;line-height:1.65}
 
 .wine:last-child {border-bottom:0}
 
@@ -172,20 +204,24 @@ footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
 .photo-viewer.open {display:flex}
 .photo-viewer img {max-width:100%;max-height:calc(100vh - 36px);width:auto;height:auto;object-fit:contain;border:1px solid var(--gold);border-radius:8px;box-shadow:0 8px 35px #000b}
 .photo-viewer .close-photo {position:absolute;top:12px;right:14px;background:#493329;color:#fff4dc;border:1px solid var(--gold);border-radius:50%;width:42px;height:42px;padding:0;font-size:25px;line-height:1}
-@media(max-width:520px) {
-
+@media(max-width:600px) {
+  .hero {min-height:285px;padding:30px 12px 24px;background-position:center center}
+  .hero h1 {font-size:clamp(45px,12vw,65px);line-height:.98}
+  .mobile-title-break {display:block}
+  .main-nav a {min-height:70px;font-size:10px;padding:8px 2px}
+  .main-nav a span {font-size:25px}
+  main {padding:12px}
   .grid {grid-template-columns:1fr}
-
-  .wine {grid-template-columns:120px 1fr;gap:14px}
-
-  .photo,.no-photo {width:120px;height:160px}
-
+  .wine {grid-template-columns:minmax(112px,34%) minmax(0,1fr);gap:12px}
+  .wine .photo,.wine .no-photo {width:100%;height:175px}
+  .wine>div:last-child {min-height:175px;padding:0}
+  .wine h3 {font-size:18px;margin-right:0}
+  .wine .rating {font-size:17px;letter-spacing:1px}
+  .wine .actions {position:static;width:100%;margin-top:10px;display:grid;grid-template-columns:1fr}
+  .wine .actions button {font-size:12px;padding:8px 5px}
+  .wine .meta {font-size:12px;line-height:1.45}
   .stats {grid-template-columns:1fr 1fr}
-
-  header {min-height:255px;padding:38px 12px 32px}
-  h1 {font-size:clamp(43px,11vw,58px);line-height:1.03}
-  header .grapes {font-size:32px}
-
+  .overview-panel .stats .stat:last-child {grid-column:span 2}
 }
 
 </style>
@@ -194,16 +230,17 @@ footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
 <body>
 
-<header>
-
-  <div class="grapes">🍇 🍷 🍇</div>
-
-  <h1>Meine Wein Sammlung</h1>
-
+<header class="hero">
+  <div class="grapes">🍇</div>
+  <h1>Meine<br class="mobile-title-break"> Wein Sammlung</h1>
   <p>Besondere Weine. Besondere Momente.</p>
-
 </header>
-
+<nav class="main-nav" aria-label="Hauptnavigation">
+  <a href="#cellarPanel"><span>⌂</span>Mein Weinkeller</a>
+  <a href="#formPanel"><span>＋</span>Neuen Wein speichern</a>
+  <a href="#statsPanel"><span>▥</span>Statistiken</a>
+  <a href="#searchPanel"><span>⌕</span>Suche</a>
+</nav>
 <main>
 
 <section class="panel">
